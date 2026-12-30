@@ -1,4 +1,4 @@
-FROM alpine:latest AS unboundtest
+FROM alpine:edge AS unboundtest
 RUN apk update
 RUN apk add go
 COPY *.go go.* /unboundtest-repo/
@@ -6,10 +6,10 @@ WORKDIR /unboundtest-repo
 RUN GOBIN=/usr/bin CGO_ENABLED=0 go install .
 
 FROM alpine:latest AS unbound
-ARG UNBOUND_VERSION=1.19.1
+ARG UNBOUND_VERSION=1.26.2
 RUN apk update
 RUN apk add curl
-RUN curl -o unbound.tgz https://nlnetlabs.nl/downloads/unbound/unbound-$UNBOUND_VERSION.tar.gz
+ADD https://nlnetlabs.nl/downloads/unbound/unbound-$UNBOUND_VERSION.tar.gz unbound.tgz
 RUN tar xzf unbound.tgz
 RUN apk add \
   flex \
